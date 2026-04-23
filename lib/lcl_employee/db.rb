@@ -23,12 +23,14 @@ module LclEmployee
       SQL
 
       db.execute <<-SQL
-        CREATE TABLE IF NOT EXISTS kyc_submissions (
+        CREATE TABLE IF NOT EXISTS onboarding_docs (
           id INTEGER PRIMARY KEY AUTOINCREMENT,
           user_id INTEGER,
+          doc_type TEXT,
+          file_path TEXT,
           status TEXT,
-          documents_json TEXT,
-          submitted_at DATETIME
+          submitted_at DATETIME,
+          UNIQUE(user_id, doc_type)
         );
       SQL
     end
