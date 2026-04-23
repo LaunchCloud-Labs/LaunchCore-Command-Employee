@@ -1,0 +1,26 @@
+#!/usr/bin/env ruby
+$LOAD_PATH.unshift(File.expand_path('../../launchcore-spoke/lib', __dir__))
+require 'launchcore_spoke'
+require_relative '../lib/lcl_employee'
+
+# Initialize Spoke
+spoke = LaunchCoreSpoke::BaseSpoke.new(ARGV)
+
+# If no args, just show help for now
+if spoke.args.empty?
+  LaunchCoreSpoke::UI.header("LaunchCore Employee Portal")
+  puts "  /profile     View/Update your profile"
+  puts "  /kyc         Submit KYC documents"
+  puts "  /paystubs    View your paystubs (via Payroll Spoke)"
+  puts "  /schedule    View your schedule (via TimeClock Spoke)"
+else
+  cmd = spoke.args.shift
+  case cmd
+  when '/profile'  then LclEmployee::Profile.run(spoke)
+  when '/kyc'      then LclEmployee::KYC.run(spoke)
+  when '/paystubs' then LclEmployee::Integration.view_paystubs(spoke)
+  when '/schedule' then LclEmployee::Integration.view_schedule(spoke)
+  else
+    LaunchCoreSpoke::UI.error("Unknown command. Try /help.")
+  end
+end
